@@ -1,18 +1,20 @@
 # Force Sensor
 
-The force sensor is developed to run on a RPI. Therefore, you need to add a board and specify the analog channels your sensor requires to work with. Below are two examples of how you'd use the available force sensor versions.
+The force sensor is developed to run on a Raspberry Pi (RPI). Therefore, you need to add a board and specify the analog channels your sensor requires to work with. Below are two examples of how you'd use the available force sensor versions.
 
 ## Without Mux
 _TODO:_ Add drawing/diagram of how this example is wired up
 
-Necessary arguments to operate a force sensor without mux:
+### Required arguments
+Required arguments to operate a force sensor without mux:
+* A `board`, and the required analog channels to operate the force sensor.
 * GPIO pins that control/activate the columns of the force sensor.
 * Analog channels that read out the rows from the force sensor.
-* The analog channels that are used must be specified when adding the `board`.
 
 **Note:** The order matters when specifying the GPIO pins and analog channels. 
 
-Example: Below you can see an example that would power a 3x3 force sensor matrix without a mux:
+### Example
+Below you can see an example that would power a 3x3 force sensor matrix without a mux:
 * Columns are controlled by GPIO pins {#26, #16, #13}.
 * Rows are read out through analog channels {3, 4, 2}.
 * The analog channels that are in use must be specified in the `board`.
@@ -63,19 +65,21 @@ Example: Below you can see an example that would power a 3x3 force sensor matrix
 }
 ```
 
-### With Mux
+## With Mux
 _TODO:_ Add drawing/diagram of how this example is wired up
 
-Necessary arguments to operate a force sensor without mux:
+### Required arguments
+Required arguments to operate a force sensor without mux:
+* A `board`, and the required analog channels to operate the force sensor.
 * GPIO pins that control/activate the columns of the force sensor.
 * GPIO pins that control the mux select pins S2, S1, S0 - in that order, respectively.
 * IO Pins that read out the rows of the force sensor.
 * The analog channel that the mux is connected to.
-* The analog channel that is used must be specified when adding the `board`.
 
 **Note:** The order matters when specifying the column GPIO pins, mux GPIO pins, and IO Pins. 
 
-Example: Below you can see an example that would power a 3x3 force sensor matrix a [mux](https://docs.google.com/document/d/17vGzoEdO3qcE4WTCndYr0Uq_gFRL2WprTgVH_Exd-KI/edit):
+### Example
+Below you can see an example that would power a 3x3 force sensor matrix a [mux](https://docs.google.com/document/d/17vGzoEdO3qcE4WTCndYr0Uq_gFRL2WprTgVH_Exd-KI/edit):
 * Columns are controlled by GPIO pins {#12, #20, #21}.
 * The mux select pins are controlled by GPIO pins {#24, #23, #25}, which operate S2, S1, and S0, respectively, in that order.
 * Rows are read on the IO pins {7, 6, 5}, through the analog channel {6}.
