@@ -1,0 +1,12 @@
+# API Documentation
+
+Example of how to develop on the RPI:
+1. Build web server: `go build -tags=pi web/cmd/server/main.go`
+2. Run web server: `sudo ./main --debug robots/configs/YOUR_ROBOT.json`
+
+_TODO: List tags for building the web server. Are there more than just `-tags=pi`?_
+
+## Overview
+
+* Gripper
+* Force Sensor
