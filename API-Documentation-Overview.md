@@ -9,4 +9,4 @@ _TODO: List tags for building the web server. Are there more than just `-tags=pi
 ## Overview
 
 * Gripper
-* Force Sensor
+* [Force Sensor](https://github.com/viamrobotics/core/wiki/Force-Sensor)
