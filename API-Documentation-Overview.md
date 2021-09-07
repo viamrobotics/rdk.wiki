@@ -6,6 +6,9 @@ Example of how to develop on the RPI:
 
 _TODO: List tags for building the web server. Are there more than just `-tags=pi`?_
 
+## Core Presentation
+Check out [this presentation](https://www.youtube.com/playlist?list=PLNZyVK1Mt2SvL8jKMZOcPdCBLX9Qlp4Gv) by Eric to hear about how `core` is built.
+
 ## Overview
 
 * Board
