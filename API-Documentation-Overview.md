@@ -13,6 +13,7 @@ Check out [this presentation](https://www.youtube.com/playlist?list=PLNZyVK1Mt2S
 
 * Board
 * Gripper
+* [Motors](https://github.com/viamrobotics/core/wiki/Motors)
 * [Force Sensor](https://github.com/viamrobotics/core/wiki/Force-Sensor)
 
 _TODO: Add all components_
