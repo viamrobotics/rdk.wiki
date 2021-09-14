@@ -9,7 +9,7 @@ _TODO: List tags for building the web server. Are there more than just `-tags=pi
 ## Core Presentation
 Check out [this presentation](https://www.youtube.com/playlist?list=PLNZyVK1Mt2SvL8jKMZOcPdCBLX9Qlp4Gv) by Eric to hear about how `core` is built.
 
-## Overview
+## Components
 
 * Board
 * Gripper
@@ -17,3 +17,7 @@ Check out [this presentation](https://www.youtube.com/playlist?list=PLNZyVK1Mt2S
 * [Force Sensor](https://github.com/viamrobotics/core/wiki/Force-Sensor)
 
 _TODO: Add all components_
+
+## Services
+
+_TODO: Add all services_
