@@ -9,7 +9,7 @@ _TODO: List tags for building the web server. Are there more than just `-tags=pi
 ## Core Presentation
 Check out [this presentation](https://www.youtube.com/playlist?list=PLNZyVK1Mt2SvL8jKMZOcPdCBLX9Qlp4Gv) by Eric to hear about how `core` is built.
 
-A visual overview can be found [here](https://docs.google.com/drawings/d/1V0vUOjxZbiRxAcnN7zDvyXkTbVLM5OF4moixCTFBInk/edit?usp=sharing)
+A visual overview can be found [here](https://docs.google.com/drawings/d/1V0vUOjxZbiRxAcnN7zDvyXkTbVLM5OF4moixCTFBInk/edit?usp=sharing).
 
 ## Components
 
