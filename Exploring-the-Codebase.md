@@ -19,3 +19,6 @@ https://github.com/viamrobotics/core/tree/main/samples/boat1
 
 similar to boat2, but an interesting thing here is the depth sensor.  We're using an off the shelf depth sensor that only comes with a python API. If you look in the config you'll see "remotes" and the actual server for that is here: https://github.com/erh/robot-py/blob/main/depth_server.py
 
+# Fake Robot
+To see the UI, run
+`go run web/cmd/server/main.go robots/configs/fake.json`
