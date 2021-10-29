@@ -3,50 +3,60 @@
 Currently, there are 4  "real" implementers of Motor (ignoring the various proxy/fake/test implementations) worth knowing about.
 
 ### GPIOMotor
-The first is GPIOMotor, which represents JUST a brushed, DC motor controlled through a driver chip directly connected to the Pi GPIO pins. This type of motor can only be commanded to go a direction and at a given power percentage (which is governed by the duty cycle of a PWM output.) There are three I/O (pin) schemes supported. A/B, A/B+PWM, and PWM/DIR.
+The first is GPIOMotor, which represents JUST a brushed, DC motor controlled through a driver chip directly connected to the Pi GPIO pins. This type of motor can only be commanded to go a direction and at a given power percentage (which is governed by the duty cycle of a PWM output.) There are three I/O (pin) schemes supported. A/B, A/B+PWM, and PWM/DIR. The model name (for the config) is "gpio" (and "pi" for backwards compatibility on the pi.)
 
 ### EncodedMotor
-EncodedMotor basically "wraps" a GPIOMotor and extends it with a quadrature encoder connected to digital interrupts. This allows position/speed information to be obtained, and these motors can be commanded to operate at a specific RPM and/or to move to relatively exact positions/distances. This is the motor used in the gripper.
+EncodedMotor basically "wraps" a GPIOMotor and extends it with a quadrature encoder connected to digital interrupts. This allows position/speed information to be obtained, and these motors can be commanded to operate at a specific RPM and/or to move to relatively exact positions/distances. This is the motor used in the gripper. The model name is ALSO "gpio" and will fall back to the bare motor if no encoders (interrupts) are provided.
 
 ### Arduino motor
-This implementation uses an Arduino (connected to a PC or pi via USB) to control a motor (via a driver chip.) It is (or should be) functionally identical to the EncodedMotor above. Effectively the Arduino handles the realtime things, and a simple serial protocol is used to send commands/data between the Arduino and the controlling Go code.
+This implementation uses an Arduino (connected to a PC or pi via USB) to control a motor (via a driver chip.) It is (or should be) functionally identical to the EncodedMotor above. Effectively the Arduino handles the realtime things, and a simple serial protocol is used to send commands/data between the Arduino and the controlling Go code. The model name is "arduino".
 
 ### TMCStepperMotor
-Stepper motors are an entirely different type of device from brushed DC motors, and are used where precise, rapid movement is required to be 100% repeatable. All the motors in a 3D printer are typically stepper motors. The TMC implementation relies on the TMC5072 controller chip, which interfaces with the Pi via SPI. The chip itself handles motion control, speed regulation, acceleration, etc. Because of this, the Go side code is relatively minimal, only need to send commands to/from the chip. Six of these motors are used in the Reset Box.
+Stepper motors are an entirely different type of device from brushed DC motors, and are used where precise, rapid movement is required to be 100% repeatable. All the motors in a 3D printer are typically stepper motors. The TMC implementation relies on the TMC5072 controller chip, which interfaces with the Pi via SPI. The chip itself handles motion control, speed regulation, acceleration, etc. Because of this, the Go side code is relatively minimal, only need to send commands to/from the chip. Six of these motors are used in the Reset Box. The model name is "TMC5072".
 
 
 ## Configuration
 A typical (Encoded) motor config looks like this:
 ```{
-    "boards" : [
-        { "name" : "local",
-          "model" : "pi",
-          "motors" : [
-              { "name" : "RightMotor",
-                "pins" : {
-                    "pwm" : "7",
-                    "dir" : "11"
-                },
-                "encoder" : "RightEncA",
-                "encoderB" : "RightEncB",
-                "ticksPerRotation" : 2400
-              }
-          ],
-          "digitalInterrupts" : [
-              { "name" : "RightEncA",
-                "pin" : "13"
-              },
-              { "name" : "RightEncB",
-                "pin" : "15"
-              }
-          ]
-        }
-    ]
+  "components": [
+    {
+      "name": "local",
+      "model": "gpio",
+      "type": "board",
+      "attributes": {
+        "digitalInterrupts": [
+          {
+            "name": "interrupt1",
+            "pin": "13"
+          },
+          {
+            "name": "interrupt2",
+            "pin": "15"
+          }
+        ]
+      }
+    },
+    {
+      "name": "myMotor1",
+      "model": "gpio",
+      "type": "motor",
+      "attributes": {
+        "board": "local",
+        "pins": {
+          "pwm": "7",
+          "dir": "11"
+        },
+        "encoder": "interrupt1",
+        "encoderB": "interrupt2",
+        "ticksPerRotation": 9600
+      }
+    }
+  ]
 }
 ```
 
 
-The "pwm" and "dir" pins can be replaced by "a" and "b", or "a", "b", and "pwm" if using those type of drivers. You can also add an "en" (enable) pin if your driver has an (inverted, low for on) enable/shutdown pin.
+The "pwm" and "dir" pins can be replaced by "a" and "b", or "a", "b", and "pwm" if using those type of drivers. You can also add an "enLow" (enable) pin if your driver has an (inverted, low for on) enable/shutdown pin, or "enHigh" if it's non-inverting.
 
 Configuration options:
 
