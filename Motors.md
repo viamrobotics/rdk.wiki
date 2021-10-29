@@ -1,6 +1,6 @@
 ## Motor implementations
 
-Currently, there are 4  "real" implementers of Motor (ignoring the various proxy/fake/test implementations) worth knowing about.
+Currently, there are 5  "real" implementers of Motor (ignoring the various proxy/fake/test implementations) worth knowing about.
 
 ### GPIOMotor
 The first is GPIOMotor, which represents JUST a brushed, DC motor controlled through a driver chip directly connected to the Pi GPIO pins. This type of motor can only be commanded to go a direction and at a given power percentage (which is governed by the duty cycle of a PWM output.) There are three I/O (pin) schemes supported. A/B, A/B+PWM, and PWM/DIR. The model name (for the config) is "gpio" (and "pi" for backwards compatibility on the pi.)
@@ -14,14 +14,17 @@ This implementation uses an Arduino (connected to a PC or pi via USB) to control
 ### TMCStepperMotor
 Stepper motors are an entirely different type of device from brushed DC motors, and are used where precise, rapid movement is required to be 100% repeatable. All the motors in a 3D printer are typically stepper motors. The TMC implementation relies on the TMC5072 controller chip, which interfaces with the Pi via SPI. The chip itself handles motion control, speed regulation, acceleration, etc. Because of this, the Go side code is relatively minimal, only need to send commands to/from the chip. Six of these motors are used in the Reset Box. The model name is "TMC5072".
 
+### gpioStepper
+This is another stepper motor implementation. It works with stepper driver chips that take a "step" input ping (one pulse per step) and a "dir" input for the direction to move (same as gpio motors with "dir" pins.) Unlike the TMC model above, all steps and speed control are run entirely in software. The model name is "gpiostepper".
 
 ## Configuration
 A typical (Encoded) motor config looks like this:
-```{
+```
+{
   "components": [
     {
       "name": "local",
-      "model": "gpio",
+      "model": "pi",
       "type": "board",
       "attributes": {
         "digitalInterrupts": [
@@ -56,11 +59,12 @@ A typical (Encoded) motor config looks like this:
 ```
 
 
-The "pwm" and "dir" pins can be replaced by "a" and "b", or "a", "b", and "pwm" if using those type of drivers. You can also add an "enLow" (enable) pin if your driver has an (inverted, low for on) enable/shutdown pin, or "enHigh" if it's non-inverting.
+The "pwm" and "dir" pins can be replaced by "a" and "b", or "a", "b", and "pwm" if using driver chips with those inputs. You can also add an "enLow" (enable) pin if your driver has an (inverted, low for on) enable/shutdown pin, or "enHigh" if it's non-inverting.
 
 Configuration options:
 
-```ticksPerRotation  How many encoder ticks (or full steps for a stepper motor) represent a full rotation (used for accurate speed/positioning)
+```
+ticksPerRotation  How many encoder ticks (or full steps for a stepper motor) represent a full rotation (used for accurate speed/positioning)
 rampRate          How fast to ramp power to motor when using rpm control
 max_power_pct     Max power percentage to allow for this motor (0.06 - 1.0) (only implemented for gpio/encoded motor)
 max_rpm           Maximum RPM (only implemented for steppers so far)
@@ -73,7 +77,7 @@ The digitalInterrupts (and related encoder/encoderB lines) and ticksPerRotation 
 
 ## Interface and Usage Examples
 
-The Motor interface is currently part of the board package and is defined in board/board.go. This defines the methods you can call such as Go(), GoTo(), Position(), etc. See the comments there for details on specific functions, but all functions generally take a context as the first argument, and return at least an error.
+The Motor interface now lives in motor/motor.go. This defines the methods you can call such as Go(), GoTo(), Position(), etc. See the comments there for details on specific functions, but all functions generally take a context as the first argument, and return at least an error.
 
 Example 1: Get a motor from the board (using the configuration example above)
 
