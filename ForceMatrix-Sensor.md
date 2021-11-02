@@ -25,18 +25,12 @@ Below you can see an example that would power a 3x3 force sensor matrix without 
   "components": [
     {
       "model": "pi",
-      "name": "leo-cam",
+      "name": "board_1",
       "type": "board",
       "attributes":
       {
         "analogs":
         [
-          {
-            "name": "a1",
-            "pin": "1",
-            "spi_bus": "main",
-            "chip_select": "ce0"
-          },
           {
             "name": "a2",
             "pin": "2",
@@ -54,18 +48,6 @@ Below you can see an example that would power a 3x3 force sensor matrix without 
             "pin": "4",
             "spi_bus": "main",
             "chip_select": "ce0"
-          },
-          {
-            "name": "a5",
-            "pin": "5",
-            "spi_bus": "main",
-            "chip_select": "ce0"
-          },
-          {
-            "name": "a6",
-            "pin": "6",
-            "spi_bus": "main",
-            "chip_select": "ce0"
           }
         ],
         "spis": [
@@ -77,47 +59,22 @@ Below you can see an example that would power a 3x3 force sensor matrix without 
       }
     },
     {
-      "model": "forcematrixtraditional_v1",
-      "name": "forcematrixTraditional",
+      "model": "forcesensormatrix_v1",
+      "name": "force_sensor_matrix",
       "type": "sensor",
       "subtype": "forcematrix",
       "attributes": {
-        "board": "leo-cam",
+        "board": "board_2",
         "column_gpio_pins_left_to_right": [
           "io26",
           "io16",
           "io13"
         ],
         "row_analog_channels_top_to_bottom": [
-          "a4",
           "a3",
+          "a4",
           "a2"
         ]
-      }
-    },
-    {
-      "model": "forcematrixwithmux_v1",
-      "name": "forcematrixWithMux",
-      "type": "sensor",
-      "subtype": "forcematrix",
-      "attributes": {
-        "board": "leo-cam",
-        "column_gpio_pins_left_to_right": [
-          "io12",
-          "io20",
-          "io21"
-        ],
-        "mux_gpio_pins_s2_to_s0": [
-          "io24",
-          "io25",
-          "io23"
-        ],
-        "io_pins_top_to_bottom": [
-          7,
-          6,
-          5
-        ],
-        "analog_channel": "a6"
       }
     }
   ]
