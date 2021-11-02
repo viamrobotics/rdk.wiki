@@ -64,7 +64,7 @@ Below you can see an example that would power a 3x3 force sensor matrix without 
       "type": "sensor",
       "subtype": "forcematrix",
       "attributes": {
-        "board": "board_2",
+        "board": "board_1",
         "column_gpio_pins_left_to_right": [
           "io26",
           "io16",
