@@ -59,8 +59,8 @@ Below you can see an example that would power a 3x3 force sensor matrix without 
       }
     },
     {
-      "model": "forcesensormatrix_v1",
-      "name": "force_sensor_matrix",
+      "model": "forcematrixtraditional_v1",
+      "name": "forcematrixTraditional",
       "type": "sensor",
       "subtype": "forcematrix",
       "attributes": {
