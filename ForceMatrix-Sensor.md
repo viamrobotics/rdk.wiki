@@ -1,9 +1,10 @@
-# Force Sensor
+# ForceMatrix Sensor
 
-The force sensor is developed to run on a Raspberry Pi (RPI). Therefore, you need to add a board and specify the analog channels your sensor requires to work with. Below are two examples of how you'd use the available force sensor versions.
+The ForceMatrix sensor is developed to run on a Raspberry Pi (RPI). Therefore, you need to add a board and specify the analog channels your sensor requires to work with. Below are two examples of how you'd use the available force sensor versions.
+
+[Drawing](https://drive.google.com/file/d/1Ocff2a1e_CXGhNokeRMBAI77l1BVcdv9/view?usp=sharing) of the ForceMatrix sensor.
 
 ## Without Mux
-_TODO:_ Add drawing/diagram of how this example is wired up
 
 ### Required arguments
 Required arguments to operate a force sensor without mux:
