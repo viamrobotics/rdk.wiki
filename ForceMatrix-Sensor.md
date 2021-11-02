@@ -25,7 +25,7 @@ Below you can see an example that would power a 3x3 force sensor matrix without 
   "components": [
     {
       "model": "pi",
-      "name": "board_1",
+      "name": "my_board_name",
       "type": "board",
       "attributes":
       {
@@ -64,7 +64,7 @@ Below you can see an example that would power a 3x3 force sensor matrix without 
       "type": "sensor",
       "subtype": "forcematrix",
       "attributes": {
-        "board": "board_1",
+        "board": "my_board_name",
         "column_gpio_pins_left_to_right": [
           "io26",
           "io16",
@@ -105,7 +105,7 @@ Below you can see an example that would power a 3x3 force sensor matrix a [mux](
   "components": [
     {
       "model": "pi",
-      "name": "board_1",
+      "name": "my_board_name",
       "type": "board",
       "attributes":
       {
@@ -132,7 +132,7 @@ Below you can see an example that would power a 3x3 force sensor matrix a [mux](
       "type": "sensor",
       "subtype": "forcematrix",
       "attributes": {
-        "board": "board_1",
+        "board": "my_board_name",
         "column_gpio_pins_left_to_right": [
           "io12",
           "io20",
