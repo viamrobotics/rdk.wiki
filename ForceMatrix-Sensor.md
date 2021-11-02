@@ -81,54 +81,7 @@ Below you can see an example that would power a 3x3 force sensor matrix without 
 }
 ```
 
-```json
-{
-  "boards": [
-    {
-      "analogs": [
-        {
-          "name": "a2",
-          "pin": "2"
-        },
-        {
-          "name": "a3",
-          "pin": "3"
-        },
-        {
-          "name": "a4",
-          "pin": "4"
-        }
-      ],
-      "model": "pi",
-      "name": "board_1"
-    }
-  ],
-  "components": [
-    {
-      "model": "forcesensormatrix_v1",
-      "name": "force_sensor_matrix",
-      "type": "sensor",
-      "subtype": "forcematrix",
-      "attributes": {
-        "board": "board_1",
-        "column_gpio_pins": [
-          "io26",
-          "io16",
-          "io13"
-        ],
-        "row_analog_channels": [
-          "a3",
-          "a4",
-          "a2"
-        ]
-      }
-    }
-  ]
-}
-```
-
 ## With Mux
-_TODO:_ Add drawing/diagram of how this example is wired up
 
 ### Required arguments
 Required arguments to operate a force sensor without mux:
