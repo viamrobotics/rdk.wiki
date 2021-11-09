@@ -16,7 +16,7 @@ A visual overview can be found [here](https://docs.google.com/drawings/d/1V0vUOj
 * Board
 * Gripper
 * [Motors](https://github.com/viamrobotics/core/wiki/Motors)
-* [Force Sensor](https://github.com/viamrobotics/core/wiki/Force-Sensor)
+* [ForceMatrix Sensor](https://github.com/viamrobotics/core/wiki/ForceMatrix-Sensor)
 
 _TODO: Add all components_
 
