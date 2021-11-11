@@ -49,32 +49,6 @@ This is an example configuration file for the gripper, based on the above descri
               "spi_bus": "main"
             }
           ],
-          "config": {
-            "analogs": [
-              {
-                "chip_select": "24",
-                "name": "current",
-                "pin": "1",
-                "spi_bus": "main"
-              }
-            ],
-            "digitalInterrupts": [
-              {
-                "name": "encoder",
-                "pin": "15"
-              },
-              {
-                "name": "encoder-b",
-                "pin": "16"
-              }
-            ],
-            "spis": [
-              {
-                "bus_select": "0",
-                "name": "main"
-              }
-            ]
-          },
           "digitalInterrupts": [
             {
               "name": "encoder",
