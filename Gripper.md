@@ -1,5 +1,8 @@
 # Gripper
 
+## Viam Gripper V1
+This is an older version of the Viam gripper that depends on a single-cell force sensor. 
+
 ## Viam Gripper V2
 This gripper depends on these components:
 * [Encoded Motor](https://github.com/viamrobotics/core/wiki/Motors#encodedmotor)
