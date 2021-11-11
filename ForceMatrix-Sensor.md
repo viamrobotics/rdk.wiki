@@ -74,7 +74,9 @@ Below you can see an example that would power a 3x3 force sensor matrix without 
           "a3",
           "a4",
           "a2"
-        ]
+        ],
+        "slip_detection_window": 50,
+        "noise_threshold": 80
       }
     }
   ]
@@ -148,7 +150,9 @@ Below you can see an example that would power a 3x3 force sensor matrix a [mux](
           6,
           5
         ],
-        "analog_channel": "a6"
+        "analog_channel": "a6",
+        "slip_detection_window": 50,
+        "noise_threshold": 80
       }
     }
   ]
