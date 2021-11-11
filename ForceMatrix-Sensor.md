@@ -4,6 +4,10 @@ The ForceMatrix sensor is developed to run on a Raspberry Pi (RPI). Therefore, y
 
 [Drawing](https://drive.google.com/file/d/1Ocff2a1e_CXGhNokeRMBAI77l1BVcdv9/view?usp=sharing) of the ForceMatrix sensor.
 
+_TODO: Add a description of the slip detection parameters_:
+* `slip_detection_window`
+* `noise_threshold`
+
 ## Without Mux
 
 ### Required arguments
