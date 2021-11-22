@@ -100,3 +100,66 @@ for _, control := range []input.Control{input.AbsoluteY, input.AbsoluteRY, input
 
 }
 ```
+
+# WebGamepad
+This allows a gamepad to be connected remotely, via a browswer and the html5 Gamepad API. To use it, add a component to the robot's config like below:
+
+## Config
+```
+{
+  "components": [
+    {
+      "name": "WebGamepad",
+      "model": "webgamepad",
+      "type": "input_controller"
+    }
+  ]
+}
+```
+
+Note that the name MUST BE EXACTLY "WebGamepad" and will not work if another name is used. Hopefully this limitation will be removed as Core moves to v2.
+
+## Use
+When viewing a robot's UI (e.g. myrobot.local:8080) you'll see the WebGamepad component. Connect any compatible gamepad to your PC and press any button/stick (for privacy/security the browser won't report a gamepad until an input has been sent) and you should see the name of your controller appear, and the input displays respond to the controls. When ready, click "Enable" in the upper right to "connect" the controller to the robot, and let it begin receiving inputs.
+
+# Mux
+The Mux input controller simply combines one or more other controllers (sources) into a single virtual controller. This allows control from different locations (such as the web and a locally connected gamepad) or combining different controllers into one. (E.g. a joystick could be added to a numpad.)
+
+## Config
+```
+{
+  "components": [
+    {
+      "name": "Gamepad",
+      "model": "gamepad",
+      "type": "input_controller",
+      "attributes": {
+        "dev_file": "",
+        "auto_reconnect": true
+      }
+    },
+    {
+      "name": "WebGamepad",
+      "model": "webgamepad",
+      "type": "input_controller"
+    },
+    {
+      "name": "Mux",
+      "model": "mux",
+      "type": "input_controller",
+      "depends_on": [
+        "Gamepad",
+        "WebGamepad"
+      ],
+      "attributes": {
+        "sources": [
+          "Gamepad",
+          "WebGamepad"
+        ]
+      }
+    }
+  ]
+}
+
+```
+Note the "depends_on" section. This tells the config loading code to fully load the source components first.
