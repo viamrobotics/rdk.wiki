@@ -4,8 +4,8 @@ The control package implements feedback control on an endpoint (plant). Users ca
 Control loops are usually represented by a diagrammatic style knows as block diagram, in this representation the control loop is broken down into successive blocks or mathematical operations.
 
 ## Example
-In the following example we define a control loop to control the speed of a motor. The motor has an encoder that reports the position of the motor, to get the speed we need to derive this position. Since measuring the position and deriving it to get the speed introduce some error we want apply a filter to remove that noise. We then calculate our error SP - PV (in this particaular case PV is the speed of the motor) and fee it into our PID. The PID controller does some mathematical magic gives us a value (for example PWM) that we can feed into our endpoint.
-An important attribute of the control loop is the frequency at which it runs, basically the higher the frequency the better he control is. That is at each steps of the control loop the resulting error is relatively small hence does not translate into significatant correction.
+In the following example we define a control loop to control the speed of a motor. The motor has an encoder that reports the position of the motor, to get the speed we need to derive this position. Since measuring the position and deriving it to get the speed introduce some error we want apply a filter to remove that noise. We then calculate our error SP - PV (in this particular case PV is the speed of the motor) and feed it into our PID. The PID controller does some mathematical magic gives us a value (for example PWM) that we can feed into our endpoint.
+An important attribute of the control loop is the frequency at which it runs, basically the higher the frequency the better he control is. That is at each steps of the control loop the resulting error is relatively small hence does not translate into significant correction.
 
 ``` asciidoc
 
@@ -23,7 +23,7 @@ An important attribute of the control loop is the frequency at which it runs, ba
                            |            |              |          |
                            |            |              |          |
                            +------------+              +----------+
-                           
+
 ```
 
 ``` json
@@ -102,7 +102,7 @@ Block constant output a constant signal. S_out = Cte
 }
 ```
 ### Endpoint
-Endpoint is a special type of block that is used to represent a plant. For now only DC motors with an encoder are supported as an endpoint. The motor\_name attribute is unsued for now and one should pass a Controllable interface when creating the loop.
+Endpoint is a special type of block that is used to represent a plant. For now only DC motors with an encoder are supported as an endpoint. The motor\_name attribute is unused for now and one should pass a Controllable interface when creating the loop.
 ``` json
 {
     "name": "Endpoint",
@@ -114,13 +114,13 @@ Endpoint is a special type of block that is used to represent a plant. For now o
 }
 ```
 ### PID
-PID (or Proportional Derivative Integral) is a widly used method to control a process variable. The PID takes an error which is equal to SP - PV, and calculate a value that can be feed back into the endpoint. 
-The mathematical form of a PID is  : u(t) = Kp\*e(t) + Ki\*int(e(t))\*dt + Kd\*(de(t)/dt) where Kp,Ki.Kd are the PID gains e(t) the error at time t and dt the time elsapsed between two succesive steps.
+PID (or Proportional Derivative Integral) is a wildly used method to control a process variable. The PID takes an error which is equal to SP - PV, and calculate a value that can be feed back into the endpoint.
+The mathematical form of a PID is  : u(t) = Kp\*e(t) + Ki\*int(e(t))\*dt + Kd\*(de(t)/dt) where Kp,Ki.Kd are the PID gains e(t) the error at time t and dt the time elapsed between two successive steps.
 Finding the proper gains for a PID controller can be quite difficult, there are two main approaches that one can use :
 1. Manual Tuning
 In this case the user tries different gains values and using some visual feedback adjust them until a stable control can be achieve. In most cases this is not a suitable way to estimate gains.
 2. System Identification
-With System Identification we attempt the find the characteristics of plant and deduce the gains. Our current implementation record the step response of the plant and using the relay method estimate the ultimate gain Ku and osicllation period Tu of the plant.
+With System Identification we attempt the find the characteristics of plant and deduce the gains. Our current implementation record the step response of the plant and using the relay method estimate the ultimate gain Ku and oscillation period Tu of the plant.
 Several methods to calculate Kp,Ki and Kd are implemented.
 
 ``` json
