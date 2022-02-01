@@ -167,4 +167,18 @@ Sum blocks sums a number of Signals following a set sum\_string
     "depends_on":["SetPoint","Filter"]
 }
 ```
-### Filters
+### Trapezoidale Velocity Profile Generator
+Position control of a motor can be achieve using the Trapezoidale Velocity Profile generator. Upon a newly submitted set point this blocks generate a velocity profile given the constrains set in the configuration. This profile can be divided in 3 phases : Acceleration, Constant Speed and Deceleration, the profile generated is also dynamically adjusted during the deceleration phase ensuring the end position remains in the position window.
+The blocks also works as deadband controller when target position is reached preventing the motor moving outside the position window
+``` json
+"name":"trapz",
+              "type":"trapezoidalVelocityProfile",
+              "attributes":{
+                "max_vel" : 4000.0,
+                "max_acc" : 30000,
+                "pos_window" : 10,
+                "kpp_gain" : 0.45
+              },
+              "depends_on":["set_point","endpoint"]
+}
+```
