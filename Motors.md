@@ -50,7 +50,7 @@ A typical (Encoded) motor config looks like this:
           "dir": "11"
         },
         "encoder": "interrupt1",
-        "encoderB": "interrupt2",
+        "encoder_b": "interrupt2",
         "ticks_per_rotation": 9600
       }
     }
