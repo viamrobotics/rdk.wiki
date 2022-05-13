@@ -63,16 +63,17 @@ The "pwm" and "dir" pins can be replaced by "a" and "b", or "a", "b", and "pwm" 
 
 Configuration options:
 
+These go under "attributes" for an individual motor.
+
 ```
 ticks_per_rotation  How many encoder ticks (or full steps for a stepper motor) represent a full rotation (used for accurate speed/positioning)
-ramp_rate          How fast to ramp power to motor when using rpm control
-max_power_pct     Max power percentage to allow for this motor (0.06 - 1.0) (only implemented for gpio/encoded motor)
-max_rpm           Maximum RPM (only implemented for steppers so far)
-max_acceleration  Given in RPM per second (only implemented for steppers so far)
-pwm_freq           The PWM frequency used (ignored by steppers)       
-attributes        This is an optional list of other config options that may be specific to an individual motor (mostly used by steppers to specify the SPI bus.)
+ramp_rate           How fast to ramp power to motor when using rpm control
+max_power_pct       Max power percentage to allow for this motor (0.06 - 1.0) (only implemented for gpio/encoded motor)
+max_rpm             Maximum RPM (only implemented for steppers so far)
+max_acceleration    Given in RPM per second (only implemented for steppers so far)
+pwm_freq            The PWM frequency used (ignored by steppers)       
 ```
-The digitalInterrupts (and related encoder/encoderB lines) and ticksPerRotation can be removed for a basic GPIOMotor.
+The digital_interrupts (and related encoder/encoder_b lines) and ticks_per_rotation can be removed for a basic GPIOMotor.
 
 
 ## Interface and Usage Examples
