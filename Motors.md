@@ -65,11 +65,11 @@ Configuration options:
 
 ```
 ticks_per_rotation  How many encoder ticks (or full steps for a stepper motor) represent a full rotation (used for accurate speed/positioning)
-rampRate          How fast to ramp power to motor when using rpm control
+ramp_rate          How fast to ramp power to motor when using rpm control
 max_power_pct     Max power percentage to allow for this motor (0.06 - 1.0) (only implemented for gpio/encoded motor)
 max_rpm           Maximum RPM (only implemented for steppers so far)
 max_acceleration  Given in RPM per second (only implemented for steppers so far)
-pwmFreq           The PWM frequency used (ignored by steppers)       
+pwm_freq           The PWM frequency used (ignored by steppers)       
 attributes        This is an optional list of other config options that may be specific to an individual motor (mostly used by steppers to specify the SPI bus.)
 ```
 The digitalInterrupts (and related encoder/encoderB lines) and ticksPerRotation can be removed for a basic GPIOMotor.
