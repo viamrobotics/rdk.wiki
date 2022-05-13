@@ -27,7 +27,7 @@ A typical (Encoded) motor config looks like this:
       "model": "pi",
       "type": "board",
       "attributes": {
-        "digitalInterrupts": [
+        "digital_interrupts": [
           {
             "name": "interrupt1",
             "pin": "13"
@@ -51,7 +51,7 @@ A typical (Encoded) motor config looks like this:
         },
         "encoder": "interrupt1",
         "encoderB": "interrupt2",
-        "ticksPerRotation": 9600
+        "ticks_per_rotation": 9600
       }
     }
   ]
@@ -64,7 +64,7 @@ The "pwm" and "dir" pins can be replaced by "a" and "b", or "a", "b", and "pwm" 
 Configuration options:
 
 ```
-ticksPerRotation  How many encoder ticks (or full steps for a stepper motor) represent a full rotation (used for accurate speed/positioning)
+ticks_per_rotation  How many encoder ticks (or full steps for a stepper motor) represent a full rotation (used for accurate speed/positioning)
 rampRate          How fast to ramp power to motor when using rpm control
 max_power_pct     Max power percentage to allow for this motor (0.06 - 1.0) (only implemented for gpio/encoded motor)
 max_rpm           Maximum RPM (only implemented for steppers so far)
