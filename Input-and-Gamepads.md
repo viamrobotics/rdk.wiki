@@ -4,13 +4,13 @@ The Input interface is defined in input/input.go and you should view that file f
 ## Overview/Concepts
 ### Controller interface
 Input devices provide a Controller interface with three methods:
-1. Controls() provides a list of input Controls that this Controller provides
-1. LastEvents() returns a map of the most recent input event for each Control. This is the current state of the controller and can be polled for simple uses.
+1. GetControls() provides a list of input Controls that this Controller provides
+1. GetEvents() returns a map of the most recent input event for each Control. This is the current state of the controller and can be polled for simple uses.
 1. RegisterControlCallback() accepts a callback function that will be executed whenever one of the events selected occurs for the given control. This is the preferred method for real-time control. Note that you can only ever have one action registered, and a new call to register one for the same action will simply replace the previous callback with a new one. You can also pass a "nil" function which will effectively "deregister" a callback as well.
 
 ### Events
 
-Events are passed to any callback functions registered, and are returned by LastEvents. They represent a singular event from the input device, and have four fields:
+Events are passed to any callback functions registered, and are returned by GetEvents. They represent a singular event from the input device, and have four fields:
 1. Time
 1. Event (This is an input.EventType)
 1. Control (This is an input.Control, and represents the axis/button/etc. involved.)
@@ -59,13 +59,13 @@ This determines if the device will automatically reconnect a device (or wait for
 There are currently mappings for a wired XBox 360 controller, and wireless XBox Series X|S, along with the 8bitdo Pro 2 bluetooth gamepad (which I definitely recommend as it works great with the Raspberry Pi.) The XBox controllers emulate an XBox 360 gamepad when in wired mode, as does the 8bitdo, so I presume this to be somewhat standard. Because of that, any unknown gamepad will be be mapped that way. If you have another controller though, feel free to add mappings, or ask me (James) for help doing so.
 
 
-# Sample (Gamepad Tester)
-See samples/gamepad/cmd.go and/or build it with "make gamepad" from the root of core. Run it with the included gamepad_server.json for a directly connected gamepad. Optionally, on a second machine, run the same sample with gamepad_client.json (after modifying the remote host in the file to point to the system running the server.)
+# Sample (Input Tester)
+See samples/intputtest/cmd.go and/or build it with "make gamepad" from the root of core. Run it with the included gamepad_server.json for a directly connected gamepad. Optionally, on a second machine, run the same sample with gamepad_client.json (after modifying the remote host in the file to point to the system running the server.)
 
 This application simply registers a callback for every control reported by the device, and prints events as received. The server will stop reporting events when a client connects, as those events will be directed to the remote client instead.
 
 ## Sample (motor control)
-The below example defines a single callback function (motorCtl) that handles input events, and turns them into motor.Go() commands. It's essentially all that's needed to drive a four wheel, skid steer platform, and uses the L/R analog triggers to control a "winder" motor, that raises/lowers a front end (like a bulldozer.) Lastly, it registers this callback for a selected set of axes.
+The below example defines a single callback function (motorCtl) that handles input events, and turns them into motor.SetPower() commands. It's essentially all that's needed to drive a four wheel, skid steer platform, and uses the L/R analog triggers to control a "winder" motor, that raises/lowers a front end (like a bulldozer.) Lastly, it registers this callback for a selected set of axes.
 
 ```
 motorCtl := func(ctx context.Context, event input.Event) {
@@ -84,15 +84,15 @@ motorCtl := func(ctx context.Context, event input.Event) {
 
 	switch event.Control {
 	case input.AbsoluteY:
-		motorFL.Go(ctx, dir, speed)
-		motorBL.Go(ctx, dir, speed)
+		motorFL.SetPower(ctx, dir, speed)
+		motorBL.SetPower(ctx, dir, speed)
 	case input.AbsoluteRY:
-		motorFR.Go(ctx, dir, speed)
-		motorBR.Go(ctx, dir, speed)
+		motorFR.SetPower(ctx, dir, speed)
+		motorBR.SetPower(ctx, dir, speed)
 	case input.AbsoluteZ:
-		motorWinder.Go(ctx, pb.DirectionRelative_DIRECTION_RELATIVE_FORWARD, speed)
+		motorWinder.SetPower(ctx, pb.DirectionRelative_DIRECTION_RELATIVE_FORWARD, speed)
 	case input.AbsoluteRZ:
-		motorWinder.Go(ctx, pb.DirectionRelative_DIRECTION_RELATIVE_BACKWARD, speed)
+		motorWinder.SetPower(ctx, pb.DirectionRelative_DIRECTION_RELATIVE_BACKWARD, speed)
 	}
 }
 for _, control := range []input.Control{input.AbsoluteY, input.AbsoluteRY, input.AbsoluteZ, input.AbsoluteRZ} {
