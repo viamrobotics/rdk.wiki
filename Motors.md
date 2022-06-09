@@ -53,6 +53,9 @@ A typical (Encoded) motor config looks like this:
         "encoder_b": "interrupt2",
         "ticks_per_rotation": 9600
       }
+      "depends_on": [
+        "local"
+      ]
     }
   ]
 }
